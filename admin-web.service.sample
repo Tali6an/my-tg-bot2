@@ -1,0 +1,17 @@
+# Sample systemd unit for the admin web panel
+# Save as /etc/systemd/system/admin-web.service (edit paths and user as needed)
+
+[Unit]
+Description=Admin Web Panel for TG Bot
+After=network.target
+
+[Service]
+User=ubuntu
+WorkingDirectory=/home/ubuntu/my-tg-bot2/Tali6an
+EnvironmentFile=/home/ubuntu/my-tg-bot2/Tali6an/.env
+ExecStart=/home/ubuntu/my-tg-bot2/Tali6an/venv/bin/python /home/ubuntu/my-tg-bot2/Tali6an/admin_web.py --host 0.0.0.0 --port 8000
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

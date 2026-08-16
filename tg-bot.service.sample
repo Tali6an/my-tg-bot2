@@ -1,0 +1,18 @@
+# Sample systemd unit for the Telegram bot
+# Save as /etc/systemd/system/tg-bot.service (edit paths and user as needed)
+
+[Unit]
+Description=TG Game Bot
+After=network.target
+
+[Service]
+User=ubuntu
+WorkingDirectory=/home/ubuntu/my-tg-bot2/Tali6an
+# Use EnvironmentFile to avoid storing tokens in the unit file. Create /home/ubuntu/my-tg-bot2/Tali6an/.env with BOT_TOKEN and ADMIN_TOKEN
+EnvironmentFile=/home/ubuntu/my-tg-bot2/Tali6an/.env
+ExecStart=/home/ubuntu/my-tg-bot2/Tali6an/venv/bin/python /home/ubuntu/my-tg-bot2/Tali6an/main.py
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

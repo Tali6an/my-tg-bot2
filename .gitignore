@@ -1,0 +1,6 @@
+# Ignore local runtime files and sensitive data
+venv/
+.env
+db.json
+__pycache__/
+*.pyc
